@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miau Tienda Felina 🐾</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1 class="logo-text">Miau Tienda Felina</h1>
+            <div class="logo-img">
+                <img src="logo-miau.png" alt="Logo Gato">
+            </div>
+        </div>
+        
+        <!-- Aquí aparecerá el nombre del usuario cuando inicie sesión -->
+        <div id="usuario-saludo" style="color: white; font-weight: bold; margin: 10px 0;"></div>
+        
+        <nav>
+            <a href="#productos">Productos</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#pagar">Pagar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <input type="text" id="buscador" placeholder="Buscar juguetitos o comida... 🔍">
+        </section>
+
+        <section id="productos" class="productos-grid">
+            <!-- Los productos se cargan con JS -->
+        </section>
+
+        <section id="carrito-section">
+            <h2>🛒 Tu Carrito</h2>
+            <ul id="lista-carrito"></ul>
+            <p>Total: $<span id="total-precio">0</span></p>
+            <button id="vaciar-carrito" class="btn-danger">Vaciar Carrito 🗑️</button>
+            <button id="pagar" class="btn-success">Ir a Pagar 💳</button>
+        </section>
+
+        <!-- SECCIÓN DE LOGIN / REGISTRO -->
+        <section id="seccion-auth" style="display: none;" class="pago-container">
+            <!-- PESTAÑA REGISTRO (Envía datos a tu Gmail) -->
+            <div id="contenedor-registro">
+                <h2>🐾 Crea tu Miau-Cuenta</h2>
+                <form id="formulario-registro" action="https://formspree.io" method="POST">
+                    <div class="campo">
+                        <label>Nombre Gatuno:</label>
+                        <input type="text" name="nombre" id="reg-nombre" required placeholder="Tu nombre">
+                    </div>
+                    <div class="campo">
+                        <label>Email:</label>
+                        <input type="email" name="email" id="reg-email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="campo">
+                        <label>Contraseña:</label>
+                        <input type="password" name="password" id="reg-pass" required>
+                    </div>
+                    <button type="submit" class="btn-confirmar">Registrarse y Comprar 🐾</button>
+                </form>
+                <p>¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin()">Inicia sesión aquí</a></p>
+            </div>
+
+            <!-- PESTAÑA LOGIN (Recupera datos guardados) -->
+            <div id="contenedor-login" style="display: none;">
+                <h2>🐾 Volver a mi Cuenta</h2>
+                <form id="formulario-login">
+                    <div class="campo">
+                        <label>Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="campo">
+                        <label>Contraseña:</label>
+                        <input type="password" id="login-pass" required>
+                    </div>
+                    <button type="submit" class="btn-confirmar">Entrar 😺</button>
+                </form>
+                <p>¿No tienes cuenta? <a href="#" onclick="mostrarRegistro()">Crea una aquí</a></p>
+            </div>
+        </section>
+
+        <!-- DETALLES DE PAGO -->
+        <section id="seccion-pago" style="display: none;" class="pago-container">
+            <h2>💳 Detalles de Pago</h2>
+            <form id="formulario-tarjeta">
+                <div class="campo">
+                    <label>Número de Tarjeta:</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" maxlength="16" required>
+                </div>
+                <div class="fila-pago">
+                    <div class="campo">
+                        <label>Vencimiento:</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="campo">
+                        <label>CVC:</label>
+                        <input type="password" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-confirmar">Confirmar Compra ✨</button>
+                <button type="button" onclick="cancelarPago()" class="btn-cancelar">Volver</button>
+            </form>
+        </section>
+    </main>
+    <!-- Busca esta parte en tu HTML y cámbiala -->
+<div class="cart-buttons">
+    <button id="vaciar-carrito" class="btn-danger" onclick="vaciarCarrito()">Vaciar Carrito 🗑️</button>
+    <!-- Agregamos onclick="irAlPago()" directamente aquí -->
+    <button id="btn-ir-a-pagar" class="btn-success" onclick="irAlPago()">Ir a Pagar 💳</button>
+</div>
+
+
+    <footer id="contacto">
+        <p>🐾 ¡Gracias por visitarnos!</p>
+        <p>WhatsApp: +543704544244 | Instagram: @miautiendafelina</p>
+        <p>Ubicación: Dean Funes 782 - Formosa Capital</p>
+    </footer>
+
+    <!-- Contenedor para la lluvia de gatitos -->
+    <div id="celebracion-miau" class="celebracion-oculta"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
